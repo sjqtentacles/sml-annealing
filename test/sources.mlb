@@ -1,0 +1,15 @@
+(* Test executable basis: the annealing library (which pulls in the vendored
+   sml-prng) plus the harness, helpers, and per-feature suites. *)
+$(SML_LIB)/basis/basis.mlb
+
+../src/annealing.mlb
+
+harness.sml
+support.sml
+test_metropolis.sml
+test_quadratic.sml
+test_determinism.sml
+test_best.sml
+test_greedy.sml
+entry.sml
+main.sml
