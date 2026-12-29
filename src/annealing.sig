@@ -25,7 +25,9 @@
      - The Metropolis rule: a candidate with energy `e'` from a current energy
        `e` at temperature `t` is accepted iff `e' <= e`, or otherwise with
        probability `exp(-(e' - e)/t)`, decided by a uniform draw `u` in [0,1):
-       accept-worse exactly when `u < exp(-(e' - e)/t)`.
+       accept-worse exactly when `u < exp(-(e' - e)/t)`. Equal infinite
+       energies count as equal, so a walk can cross a `posInf` plateau; a NaN
+       energy counts as worse than every other, including `posInf`.
      - Temperature follows a fixed-length cooling `schedule` over a fixed number
        of `steps`, so the arithmetic is identical across compilers. *)
 

@@ -52,6 +52,14 @@ struct
   fun accepts dE t u =
     dE <= 0.0 orelse u < Math.exp (~dE / t)
 
+  (* Energy order for the walk: `<=`, with a NaN energy worse than any other. It
+     compares the energies themselves because their difference is NaN when both
+     are the same infinity. *)
+  fun noWorse (e', e) = e' <= e orelse Real.isNan e
+
+  fun better (e', e) =
+    e' < e orelse (Real.isNan e andalso not (Real.isNan e'))
+
   fun stepOnce (spec : 's spec) t { state, energy = e } r =
     let
       val (cand, r1) = #neighbor spec state r
@@ -59,7 +67,8 @@ struct
       val dE = eCand - e
       val (u, r2) = R.real01 r1
     in
-      if accepts dE t u then ({ state = cand, energy = eCand }, r2)
+      if noWorse (eCand, e) orelse accepts dE t u
+      then ({ state = cand, energy = eCand }, r2)
       else ({ state = state, energy = e }, r2)
     end
 
@@ -80,7 +89,7 @@ struct
             val ({ state = cur', energy = curE' }, r') =
               stepOnce spec t { state = cur, energy = curE } r
             val (best', bestE') =
-              if curE' < bestE then (cur', curE') else (best, bestE)
+              if better (curE', bestE) then (cur', curE') else (best, bestE)
           in
             loop (k + 1, cur', curE', best', bestE', r', curE' :: histRev)
           end
