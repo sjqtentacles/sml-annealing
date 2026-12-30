@@ -15,7 +15,7 @@ byte-identically under both [MLton](http://mlton.org/) and
 
 ## Status
 
-- 42 assertions, green on MLton and Poly/ML.
+- 51 assertions, green on MLton and Poly/ML.
 - Basis-library + vendored `sml-prng` only; deterministic across compilers.
 - Vendors `sml-prng` (Layout B) under
   `lib/github.com/sjqtentacles/sml-prng/`, so the repo builds standalone.
@@ -139,7 +139,7 @@ make example     # build + run examples/demo.sml
 make clean
 ```
 
-Both compilers run the same strict-TDD suite (42 assertions):
+Both compilers run the same strict-TDD suite (51 assertions):
 
 - **Metropolis rule** — non-worse moves are always accepted; a worse move is
   accepted exactly when `u < exp(-dE/t)`, pinned at the boundary and tied to a
